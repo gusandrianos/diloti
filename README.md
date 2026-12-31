@@ -16,11 +16,10 @@ app needs no account or internet connection.
 
 ## Screenshots
 
-<p>
-  <img src="docs/images/home.png" width="250" alt="Home screen with matches in progress and finished matches">
-  <img src="docs/images/match.png" width="250" alt="Match screen with the score of the current game">
-  <img src="docs/images/round.png" width="250" alt="Round screen where the points of a round are entered">
-</p>
+| | Matches | Match | Round | Win |
+|---|---|---|---|---|
+| Light | <img src="docs/images/home-light.png" width="190" alt="Home screen with matches in progress and finished matches, in light theme"> | <img src="docs/images/match-light.png" width="190" alt="Match screen with the score of the current game, in light theme"> | <img src="docs/images/round-light.png" width="190" alt="Round screen where the points of a round are entered, in light theme"> | <img src="docs/images/win-light.png" width="190" alt="Match screen with a trophy and the name of the winner, in light theme"> |
+| Dark | <img src="docs/images/home-dark.png" width="190" alt="Home screen with matches in progress and finished matches, in dark theme"> | <img src="docs/images/match-dark.png" width="190" alt="Match screen with the score of the current game, in dark theme"> | <img src="docs/images/round-dark.png" width="190" alt="Round screen where the points of a round are entered, in dark theme"> | <img src="docs/images/win-dark.png" width="190" alt="Match screen with a trophy and the name of the winner, in dark theme"> |
 
 # Scoring
 
