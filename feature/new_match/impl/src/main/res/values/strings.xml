@@ -1,8 +1,14 @@
 <resources>
     <string name="new_match_title">New match</string>
-    <string name="new_match_first">First player or team</string>
-    <string name="new_match_second">Second player or team</string>
-    <string name="new_match_same_name">Use two different names</string>
+    <string name="new_match_first">First player</string>
+    <string name="new_match_second">Second player</string>
+    <string name="new_match_two_players">2 players</string>
+    <string name="new_match_two_teams">2 teams of 2</string>
+    <string name="new_match_first_team">First team</string>
+    <string name="new_match_second_team">Second team</string>
+    <string name="new_match_player">Player</string>
+    <string name="new_match_partner">Partner</string>
+    <string name="new_match_same_name">This name is already used</string>
     <string name="new_match_length">Number of games</string>
     <string name="new_match_length_text">Wins needed for the match: %1$d</string>
     <string name="new_match_start">Start match</string>

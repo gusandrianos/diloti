@@ -1,5 +1,5 @@
 <resources>
-    <string name="match_versus">%1$s και %2$s</string>
+    <string name="match_versus">%1$s vs %2$s</string>
     <string name="match_add_round">Νέος γύρος</string>
     <string name="match_start_game">Έναρξη παρτίδας %1$d</string>
     <string name="match_games">Παρτίδες</string>

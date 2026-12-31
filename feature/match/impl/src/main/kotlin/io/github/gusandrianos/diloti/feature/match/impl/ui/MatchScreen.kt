@@ -68,8 +68,8 @@ private fun MatchScreen(
                         Text(
                             text = stringResource(
                                 R.string.match_versus,
-                                match.players.first.name,
-                                match.players.second.name
+                                match.teams.first.name,
+                                match.teams.second.name
                             ),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -122,9 +122,9 @@ private fun MatchContent(match: Match, onGamePressed: (Long) -> Unit, modifier: 
     ) {
         item {
             Scoreboard(
-                title = match.winner?.let { stringResource(UiR.string.side_won, match.player(it).name) }
+                title = match.winner?.let { stringResource(UiR.string.side_won, match.team(it).name) }
                     ?: stringResource(UiR.string.game_title, match.gameNumber),
-                players = match.players,
+                teams = match.teams,
                 score = match.headlineScore,
                 details = match.seriesText()
             )
@@ -138,7 +138,7 @@ private fun MatchContent(match: Match, onGamePressed: (Long) -> Unit, modifier: 
                     stringResource(UiR.string.game_title, index + 1),
                     if (game.inProgress) stringResource(UiR.string.playing) else game.playedOn.dateText()
                 ),
-                players = match.players,
+                teams = match.teams,
                 score = game.score,
                 shape = groupedShape(index, match.games.size),
                 onClick = { onGamePressed(game.id) },

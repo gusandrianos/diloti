@@ -81,9 +81,9 @@ private fun GameContent(
     ) {
         item {
             Scoreboard(
-                title = game.winner?.let { stringResource(UiR.string.side_won, match.player(it).name) }
+                title = game.winner?.let { stringResource(UiR.string.side_won, match.team(it).name) }
                     ?: stringResource(UiR.string.playing),
-                players = match.players,
+                teams = match.teams,
                 score = game.score,
                 details = game.playedOn.dateText()
             )
@@ -92,7 +92,7 @@ private fun GameContent(
         itemsIndexed(game.rounds, key = { _, round -> round.id }) { index, round ->
             ScoreRow(
                 title = stringResource(UiR.string.round_title, index + 1),
-                players = match.players,
+                teams = match.teams,
                 score = round.score,
                 details = round.breakdown(match),
                 shape = groupedShape(index, game.rounds.size),
@@ -115,10 +115,10 @@ private fun GameContent(
 private fun Round.breakdown(match: Match): String = joinDetails(
     stringResource(
         R.string.round_cards,
-        mostCards.side?.let { match.player(it).name } ?: stringResource(UiR.string.split_cards)
+        mostCards.side?.let { match.team(it).name } ?: stringResource(UiR.string.split_cards)
     ),
-    stringResource(R.string.round_good_ten, match.player(goodTen).name),
-    stringResource(R.string.round_good_two, match.player(goodTwo).name),
+    stringResource(R.string.round_good_ten, match.team(goodTen).name),
+    stringResource(R.string.round_good_two, match.team(goodTwo).name),
     stringResource(R.string.round_aces, aces.first, aces.second),
     stringResource(R.string.round_xeris, xeris.first, xeris.second)
 )

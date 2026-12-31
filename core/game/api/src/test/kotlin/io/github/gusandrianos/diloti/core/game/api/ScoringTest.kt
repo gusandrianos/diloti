@@ -3,10 +3,10 @@ package io.github.gusandrianos.diloti.core.game.api
 import io.github.gusandrianos.diloti.core.game.api.model.Game
 import io.github.gusandrianos.diloti.core.game.api.model.Match
 import io.github.gusandrianos.diloti.core.game.api.model.MostCards
-import io.github.gusandrianos.diloti.core.game.api.model.Player
 import io.github.gusandrianos.diloti.core.game.api.model.Round
 import io.github.gusandrianos.diloti.core.game.api.model.Score
 import io.github.gusandrianos.diloti.core.game.api.model.Side
+import io.github.gusandrianos.diloti.core.game.api.model.Team
 import io.github.gusandrianos.diloti.core.game.api.model.scoreOf
 import io.github.gusandrianos.diloti.core.game.testing.firstSweeps
 import io.github.gusandrianos.diloti.core.game.testing.secondSweeps
@@ -102,5 +102,5 @@ class ScoringTest {
     private fun game(vararg rounds: Round) = Game(rounds.toList(), Instant.EPOCH)
 
     private fun match(bestOf: Int, vararg games: Game) =
-        Match(Player("A") to Player("B"), games.toList(), bestOf, Instant.EPOCH)
+        Match(Team("A") to Team("B"), games.toList(), bestOf, Instant.EPOCH)
 }

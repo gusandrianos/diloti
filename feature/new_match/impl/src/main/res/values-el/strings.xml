@@ -1,8 +1,14 @@
 <resources>
     <string name="new_match_title">Νέος αγώνας</string>
-    <string name="new_match_first">Πρώτος παίκτης ή ομάδα</string>
-    <string name="new_match_second">Δεύτερος παίκτης ή ομάδα</string>
-    <string name="new_match_same_name">Βάλε δύο διαφορετικά ονόματα</string>
+    <string name="new_match_first">Πρώτος παίκτης</string>
+    <string name="new_match_second">Δεύτερος παίκτης</string>
+    <string name="new_match_two_players">2 παίκτες</string>
+    <string name="new_match_two_teams">2 ομάδες των 2</string>
+    <string name="new_match_first_team">Πρώτη ομάδα</string>
+    <string name="new_match_second_team">Δεύτερη ομάδα</string>
+    <string name="new_match_player">Παίκτης</string>
+    <string name="new_match_partner">Συμπαίκτης</string>
+    <string name="new_match_same_name">Αυτό το όνομα υπάρχει ήδη</string>
     <string name="new_match_length">Αριθμός παρτίδων</string>
     <string name="new_match_length_text">Νίκες που χρειάζονται για τον αγώνα: %1$d</string>
     <string name="new_match_start">Έναρξη αγώνα</string>

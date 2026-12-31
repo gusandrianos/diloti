@@ -9,7 +9,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.gusandrianos.diloti.core.game.api.ImportResult
 import io.github.gusandrianos.diloti.core.game.api.ImportResult.Imported
 import io.github.gusandrianos.diloti.core.game.api.model.Match
-import io.github.gusandrianos.diloti.core.game.api.model.Player
+import io.github.gusandrianos.diloti.core.game.api.model.Team
 import io.github.gusandrianos.diloti.core.game.testing.firstSweeps
 import io.github.gusandrianos.diloti.core.game.testing.secondSweeps
 import kotlinx.coroutines.flow.first
@@ -49,7 +49,7 @@ class RoomMatchArchiveTest {
         suspend fun export(name: String = "export.db") = File(folder, name).also { archive.exportTo(it) }
 
         suspend fun play(first: String, second: String): Long {
-            val id = repository.createMatch(Player(first) to Player(second), bestOf = 3)
+            val id = repository.createMatch(Team(first) to Team(second), bestOf = 3)
             repository.saveRound(id, firstSweeps(firstXeris = 5))
             repository.saveRound(id, secondSweeps(secondXeris = 1))
             return id
@@ -85,6 +85,14 @@ class RoomMatchArchiveTest {
     }
 
     @Test
+    fun teamsOfTwoKeepTheirPartners() = runBlocking {
+        val teams = Team("Kostas", "Eleni") to Team("Maria", "Nikos")
+        mine.repository.createMatch(teams, bestOf = 1)
+        assertEquals(Imported(added = 1, updated = 0), friends.archive.importFrom(mine.export()))
+        assertEquals(teams, friends.matches().single().teams)
+    }
+
+    @Test
     fun importingTwiceAddsNothing() = runBlocking {
         mine.play("A", "B")
         friends.archive.importFrom(mine.export())
@@ -114,6 +122,8 @@ class RoomMatchArchiveTest {
             "UPDATE matches SET uid = '' WHERE id = 2",
             "UPDATE matches SET secondPlayer = 'c' WHERE id = 2",
             "UPDATE matches SET secondPlayer = ' ' WHERE id = 2",
+            "UPDATE matches SET firstPartner = 'E' WHERE id = 2",
+            "UPDATE matches SET firstPartner = 'E', secondPartner = 'c' WHERE id = 2",
             "UPDATE matches SET bestOf = 2 WHERE id = 2",
             "UPDATE matches SET bestOf = 1 WHERE id = 2",
             "UPDATE rounds SET firstAces = 9 WHERE id = 4",

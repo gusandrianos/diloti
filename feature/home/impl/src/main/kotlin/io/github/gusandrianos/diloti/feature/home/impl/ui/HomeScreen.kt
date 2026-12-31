@@ -108,7 +108,7 @@ private fun LazyListScope.matches(
     itemsIndexed(matches, key = { _, match -> "match ${match.id}" }) { index, match ->
         ScoreRow(
             title = joinDetails(caption(match), match.createdOn.dateText()),
-            players = match.players,
+            teams = match.teams,
             score = match.headlineScore,
             shape = groupedShape(index, matches.size),
             onClick = { onMatchPressed(match.id) },

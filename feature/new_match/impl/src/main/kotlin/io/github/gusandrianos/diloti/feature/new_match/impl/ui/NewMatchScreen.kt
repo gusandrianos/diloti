@@ -51,8 +51,8 @@ internal fun NewMatchScreenRoute(
     LaunchedEffect(createdMatchId) { createdMatchId?.let(onMatchCreated) }
     NewMatchScreen(
         state = state,
-        onFirstNameChanged = newMatchViewModel::onFirstNameChanged,
-        onSecondNameChanged = newMatchViewModel::onSecondNameChanged,
+        onTeamsChanged = newMatchViewModel::onTeamsChanged,
+        onNameChanged = newMatchViewModel::onNameChanged,
         onLengthChanged = newMatchViewModel::onLengthChanged,
         onStart = newMatchViewModel::onStart,
         onBackPressed = onBackPressed
@@ -62,8 +62,8 @@ internal fun NewMatchScreenRoute(
 @Composable
 private fun NewMatchScreen(
     state: NewMatchView.State,
-    onFirstNameChanged: (String) -> Unit,
-    onSecondNameChanged: (String) -> Unit,
+    onTeamsChanged: (Boolean) -> Unit,
+    onNameChanged: (NewMatchView.Seat, String) -> Unit,
     onLengthChanged: (Int) -> Unit,
     onStart: () -> Unit,
     onBackPressed: () -> Unit
@@ -84,15 +84,26 @@ private fun NewMatchScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 8.dp)
         ) {
-            NameField(state.firstName, onFirstNameChanged, stringResource(R.string.new_match_first), ImeAction.Next)
-            Spacer(Modifier.height(12.dp))
-            NameField(
-                name = state.secondName,
-                onNameChanged = onSecondNameChanged,
-                label = stringResource(R.string.new_match_second),
-                imeAction = ImeAction.Done,
-                error = if (state.hasSameNames) stringResource(R.string.new_match_same_name) else null
+            ChoiceGroup(
+                choices = listOf(
+                    Choice(false, stringResource(R.string.new_match_two_players)),
+                    Choice(true, stringResource(R.string.new_match_two_teams))
+                ),
+                selected = state.hasTeams,
+                onSelected = onTeamsChanged
             )
+            Spacer(Modifier.height(12.dp))
+            for (seat in state.seats) {
+                if (state.hasTeams && !seat.isPartner) SectionTitle(stringResource(seat.teamTitle))
+                NameField(
+                    name = state.names[seat.ordinal],
+                    onNameChanged = { onNameChanged(seat, it) },
+                    label = stringResource(seat.label(state.hasTeams)),
+                    imeAction = if (seat == state.seats.last()) ImeAction.Done else ImeAction.Next,
+                    error = if (state.repeatsName(seat)) stringResource(R.string.new_match_same_name) else null
+                )
+                Spacer(Modifier.height(8.dp))
+            }
             SectionTitle(stringResource(R.string.new_match_length))
             ChoiceGroup(
                 choices = matchLengths.map { Choice(it, it.toString()) },
@@ -118,6 +129,16 @@ private fun NewMatchScreen(
             }
         }
     }
+}
+
+private val NewMatchView.Seat.teamTitle: Int
+    get() = if (this == NewMatchView.Seat.FIRST) R.string.new_match_first_team else R.string.new_match_second_team
+
+private fun NewMatchView.Seat.label(hasTeams: Boolean): Int = when {
+    isPartner -> R.string.new_match_partner
+    hasTeams -> R.string.new_match_player
+    this == NewMatchView.Seat.FIRST -> R.string.new_match_first
+    else -> R.string.new_match_second
 }
 
 @Composable
@@ -146,6 +167,15 @@ private fun NameField(
 @Composable
 private fun NewMatchScreenPreview() {
     DilotiTheme {
-        NewMatchScreen(NewMatchView.State("Kostas", "Maria", bestOf = 3), {}, {}, {}, {}, {})
+        NewMatchScreen(NewMatchView.State(names = listOf("Kostas", "", "Maria", "")), {}, { _, _ -> }, {}, {}, {})
+    }
+}
+
+@Preview
+@Composable
+private fun NewTeamMatchScreenPreview() {
+    val state = NewMatchView.State(hasTeams = true, names = listOf("Kostas", "Eleni", "Maria", "Nikos"), bestOf = 3)
+    DilotiTheme {
+        NewMatchScreen(state, {}, { _, _ -> }, {}, {}, {})
     }
 }

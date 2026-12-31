@@ -1,8 +1,8 @@
 package io.github.gusandrianos.diloti.core.game.api
 
 import io.github.gusandrianos.diloti.core.game.api.model.Match
-import io.github.gusandrianos.diloti.core.game.api.model.Player
 import io.github.gusandrianos.diloti.core.game.api.model.Round
+import io.github.gusandrianos.diloti.core.game.api.model.Team
 import kotlinx.coroutines.flow.Flow
 
 interface MatchRepository {
@@ -12,7 +12,7 @@ interface MatchRepository {
     /** Emits null when the match does not exist. */
     fun observeMatch(matchId: Long): Flow<Match?>
 
-    suspend fun createMatch(players: Pair<Player, Player>, bestOf: Int): Long
+    suspend fun createMatch(teams: Pair<Team, Team>, bestOf: Int): Long
 
     suspend fun deleteMatch(matchId: Long)
 

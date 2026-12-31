@@ -9,18 +9,21 @@ import androidx.room3.Relation
 import io.github.gusandrianos.diloti.core.game.api.model.Game
 import io.github.gusandrianos.diloti.core.game.api.model.Match
 import io.github.gusandrianos.diloti.core.game.api.model.MostCards
-import io.github.gusandrianos.diloti.core.game.api.model.Player
 import io.github.gusandrianos.diloti.core.game.api.model.Round
 import io.github.gusandrianos.diloti.core.game.api.model.Side
+import io.github.gusandrianos.diloti.core.game.api.model.Team
 import java.time.Instant
 
 /**
+ * The partners are null unless four people play.
  * [uid] identifies the match on every phone it is shared with. [updatedOn] tells which copy is newer.
  */
 @Entity(tableName = "matches", indices = [Index("uid", unique = true)])
 internal data class MatchEntity(
     val firstPlayer: String,
     val secondPlayer: String,
+    val firstPartner: String?,
+    val secondPartner: String?,
     val bestOf: Int,
     val createdOn: Long,
     val updatedOn: Long,
@@ -82,7 +85,7 @@ internal data class MatchWithGames(
 )
 
 internal fun MatchWithGames.toDomain() = Match(
-    players = Player(match.firstPlayer) to Player(match.secondPlayer),
+    teams = Team(match.firstPlayer, match.firstPartner) to Team(match.secondPlayer, match.secondPartner),
     // Room does not order relations. Ids grow with every insert, so they give the playing order.
     games = games.sortedBy { it.game.id }.map { it.toDomain() },
     bestOf = match.bestOf,

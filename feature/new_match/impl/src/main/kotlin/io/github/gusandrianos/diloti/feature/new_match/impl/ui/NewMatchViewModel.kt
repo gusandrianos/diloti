@@ -5,7 +5,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.gusandrianos.diloti.core.game.api.MatchRepository
 import io.github.gusandrianos.diloti.core.game.api.model.MAX_NAME_LENGTH
-import io.github.gusandrianos.diloti.core.game.api.model.Player
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -21,9 +20,10 @@ internal class NewMatchViewModel(
     val createdMatchId = _createdMatchId.asStateFlow()
     private var isCreating = false
 
-    fun onFirstNameChanged(name: String) = update(state.value.copy(firstName = name.take(MAX_NAME_LENGTH)))
+    fun onTeamsChanged(hasTeams: Boolean) = update(state.value.copy(hasTeams = hasTeams))
 
-    fun onSecondNameChanged(name: String) = update(state.value.copy(secondName = name.take(MAX_NAME_LENGTH)))
+    fun onNameChanged(seat: NewMatchView.Seat, name: String) =
+        update(state.value.withName(seat, name.take(MAX_NAME_LENGTH)))
 
     fun onLengthChanged(bestOf: Int) = update(state.value.copy(bestOf = bestOf))
 
@@ -32,8 +32,7 @@ internal class NewMatchViewModel(
         if (!match.canStart || isCreating) return
         isCreating = true
         viewModelScope.launch {
-            val players = Player(match.firstName.trim()) to Player(match.secondName.trim())
-            _createdMatchId.value = repository.createMatch(players, match.bestOf)
+            _createdMatchId.value = repository.createMatch(match.teams, match.bestOf)
         }
     }
 
@@ -42,6 +41,6 @@ internal class NewMatchViewModel(
     }
 
     private companion object {
-        const val STATE_KEY = "state"
+        const val STATE_KEY = "new_match"
     }
 }

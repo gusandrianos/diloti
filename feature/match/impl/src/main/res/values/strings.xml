@@ -1,5 +1,5 @@
 <resources>
-    <string name="match_versus">%1$s and %2$s</string>
+    <string name="match_versus">%1$s vs %2$s</string>
     <string name="match_add_round">Add round</string>
     <string name="match_start_game">Start game %1$d</string>
     <string name="match_games">Games</string>

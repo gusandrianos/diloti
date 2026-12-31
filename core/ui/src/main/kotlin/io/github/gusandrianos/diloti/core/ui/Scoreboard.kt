@@ -18,8 +18,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import io.github.gusandrianos.diloti.core.game.api.model.Player
 import io.github.gusandrianos.diloti.core.game.api.model.Score
+import io.github.gusandrianos.diloti.core.game.api.model.Team
 import io.github.gusandrianos.diloti.core.ui.R
 import io.github.gusandrianos.diloti.core.ui.theme.DilotiTheme
 import io.github.gusandrianos.diloti.core.ui.theme.tabularNumbers
@@ -28,16 +28,16 @@ import io.github.gusandrianos.diloti.core.ui.theme.tabularNumbers
 @Composable
 fun Scoreboard(
     title: String,
-    players: Pair<Player, Player>,
+    teams: Pair<Team, Team>,
     score: Score,
     details: String,
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(
         R.string.score_description,
-        players.first.name,
+        teams.first.name,
         score.first,
-        players.second.name,
+        teams.second.name,
         score.second
     )
     Surface(
@@ -56,8 +56,8 @@ fun Scoreboard(
                     .padding(vertical = 8.dp)
                     .clearAndSetSemantics { contentDescription = description }
             ) {
-                SideScore(players.first, score.first, Modifier.weight(1f))
-                SideScore(players.second, score.second, Modifier.weight(1f))
+                SideScore(teams.first, score.first, Modifier.weight(1f))
+                SideScore(teams.second, score.second, Modifier.weight(1f))
             }
             Text(text = details, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
         }
@@ -65,7 +65,7 @@ fun Scoreboard(
 }
 
 @Composable
-private fun SideScore(player: Player, score: Int, modifier: Modifier = Modifier) {
+private fun SideScore(team: Team, score: Int, modifier: Modifier = Modifier) {
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = modifier) {
         Text(
             text = score.toString(),
@@ -73,9 +73,10 @@ private fun SideScore(player: Player, score: Int, modifier: Modifier = Modifier)
             maxLines = 1
         )
         Text(
-            text = player.name,
+            text = team.name,
             style = MaterialTheme.typography.titleMedium,
-            maxLines = 1,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
     }
@@ -85,6 +86,6 @@ private fun SideScore(player: Player, score: Int, modifier: Modifier = Modifier)
 @Composable
 private fun ScoreboardPreview() {
     DilotiTheme {
-        Scoreboard("Game 2", Player("Kostas") to Player("Maria"), Score(45, 38), "Best of 3 · Games 1–0")
+        Scoreboard("Game 2", Team("Kostas") to Team("Maria"), Score(45, 38), "Best of 3 · Games 1–0")
     }
 }

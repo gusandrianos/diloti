@@ -3,9 +3,9 @@ package io.github.gusandrianos.diloti.feature.round_entry.impl
 import androidx.lifecycle.SavedStateHandle
 import io.github.gusandrianos.diloti.core.game.api.RoundChange
 import io.github.gusandrianos.diloti.core.game.api.model.MostCards
-import io.github.gusandrianos.diloti.core.game.api.model.Player
 import io.github.gusandrianos.diloti.core.game.api.model.Score
 import io.github.gusandrianos.diloti.core.game.api.model.Side
+import io.github.gusandrianos.diloti.core.game.api.model.Team
 import io.github.gusandrianos.diloti.core.game.testing.FakeMatchRepository
 import io.github.gusandrianos.diloti.core.game.testing.firstSweeps
 import io.github.gusandrianos.diloti.core.game.testing.secondSweeps
@@ -111,7 +111,7 @@ class RoundEntryViewModelTest {
         assertEquals(Score(21, 11), repository.observeMatch(id).first()!!.games.single().score)
     }
 
-    private suspend fun newMatch() = repository.createMatch(Player("Kostas") to Player("Maria"), bestOf = 1)
+    private suspend fun newMatch() = repository.createMatch(Team("Kostas") to Team("Maria"), bestOf = 1)
 
     private fun viewModel(matchId: Long, roundId: Long = 0) =
         RoundEntryViewModel(RoundEntryRoute(matchId, roundId), SavedStateHandle(), repository)

@@ -4,8 +4,8 @@ import io.github.gusandrianos.diloti.core.game.api.MatchRepository
 import io.github.gusandrianos.diloti.core.game.api.RoundChange
 import io.github.gusandrianos.diloti.core.game.api.model.Game
 import io.github.gusandrianos.diloti.core.game.api.model.Match
-import io.github.gusandrianos.diloti.core.game.api.model.Player
 import io.github.gusandrianos.diloti.core.game.api.model.Round
+import io.github.gusandrianos.diloti.core.game.api.model.Team
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
@@ -23,8 +23,8 @@ class FakeMatchRepository : MatchRepository {
 
     override fun observeMatch(matchId: Long): Flow<Match?> = matches.map { all -> all.find { it.id == matchId } }
 
-    override suspend fun createMatch(players: Pair<Player, Player>, bestOf: Int): Long {
-        val match = Match(players, emptyList(), bestOf, Instant.EPOCH, id = ++lastId)
+    override suspend fun createMatch(teams: Pair<Team, Team>, bestOf: Int): Long {
+        val match = Match(teams, emptyList(), bestOf, Instant.EPOCH, id = ++lastId)
         matches.update { listOf(match) + it }
         return match.id
     }

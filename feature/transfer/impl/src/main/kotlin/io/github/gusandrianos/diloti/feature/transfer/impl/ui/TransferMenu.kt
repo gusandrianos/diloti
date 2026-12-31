@@ -21,9 +21,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.gusandrianos.diloti.core.game.api.ImportResult
 import io.github.gusandrianos.diloti.core.ui.BarButton
 import io.github.gusandrianos.diloti.feature.transfer.impl.R
-import io.github.gusandrianos.diloti.core.game.api.ImportResult
 import io.github.gusandrianos.diloti.feature.transfer.impl.ui.TransferView.Message
 import org.koin.androidx.compose.koinViewModel
 

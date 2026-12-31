@@ -7,7 +7,7 @@ fun winsNeeded(bestOf: Int): Int = bestOf / 2 + 1
 
 /** A best of [bestOf] series between two sides. [games] are in the order they were played. */
 data class Match(
-    val players: Pair<Player, Player>,
+    val teams: Pair<Team, Team>,
     val games: List<Game>,
     val bestOf: Int,
     val createdOn: Instant,
@@ -27,9 +27,9 @@ data class Match(
                 (games.isEmpty() || copy(games = earlier).inProgress)
         }
 
-    fun player(side: Side): Player = when (side) {
-        Side.FIRST -> players.first
-        Side.SECOND -> players.second
+    fun team(side: Side): Team = when (side) {
+        Side.FIRST -> teams.first
+        Side.SECOND -> teams.second
     }
 
     /** Earlier games are history: changing one could undo a result that later games depend on. */

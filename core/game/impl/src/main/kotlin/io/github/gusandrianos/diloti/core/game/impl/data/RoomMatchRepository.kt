@@ -5,8 +5,8 @@ import io.github.gusandrianos.diloti.core.game.api.MatchRepository
 import io.github.gusandrianos.diloti.core.game.api.RoundChange
 import io.github.gusandrianos.diloti.core.game.api.model.Game
 import io.github.gusandrianos.diloti.core.game.api.model.Match
-import io.github.gusandrianos.diloti.core.game.api.model.Player
 import io.github.gusandrianos.diloti.core.game.api.model.Round
+import io.github.gusandrianos.diloti.core.game.api.model.Team
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.Clock
@@ -23,12 +23,14 @@ internal class RoomMatchRepository(
 
     override fun observeMatch(matchId: Long): Flow<Match?> = dao.observeMatch(matchId).map { it?.toDomain() }
 
-    override suspend fun createMatch(players: Pair<Player, Player>, bestOf: Int): Long {
+    override suspend fun createMatch(teams: Pair<Team, Team>, bestOf: Int): Long {
         val now = clock.millis()
         return dao.insertMatch(
             MatchEntity(
-                firstPlayer = players.first.name,
-                secondPlayer = players.second.name,
+                firstPlayer = teams.first.player,
+                secondPlayer = teams.second.player,
+                firstPartner = teams.first.partner,
+                secondPartner = teams.second.partner,
                 bestOf = bestOf,
                 createdOn = now,
                 updatedOn = now,

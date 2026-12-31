@@ -7,9 +7,9 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.gusandrianos.diloti.core.game.api.RoundChange
 import io.github.gusandrianos.diloti.core.game.api.model.Match
-import io.github.gusandrianos.diloti.core.game.api.model.Player
 import io.github.gusandrianos.diloti.core.game.api.model.Score
 import io.github.gusandrianos.diloti.core.game.api.model.Side
+import io.github.gusandrianos.diloti.core.game.api.model.Team
 import io.github.gusandrianos.diloti.core.game.testing.firstSweeps
 import io.github.gusandrianos.diloti.core.game.testing.secondSweeps
 import kotlinx.coroutines.flow.first
@@ -44,7 +44,7 @@ class RoomMatchRepositoryTest {
         repository = RoomMatchRepository(database, Clock.systemUTC())
 
         val match = match(id)
-        assertEquals(Player("Kostas") to Player("Maria"), match.players)
+        assertEquals(Team("Kostas") to Team("Maria"), match.teams)
         assertEquals(round, match.games.single().rounds.single().copy(id = 0))
     }
 
@@ -126,7 +126,7 @@ class RoomMatchRepositoryTest {
         .build()
 
     private suspend fun newMatch(bestOf: Int = 1) =
-        repository.createMatch(Player("Kostas") to Player("Maria"), bestOf)
+        repository.createMatch(Team("Kostas") to Team("Maria"), bestOf)
 
     private suspend fun match(id: Long): Match = repository.observeMatch(id).first()!!
 

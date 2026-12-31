@@ -45,9 +45,9 @@ import io.github.gusandrianos.diloti.core.game.api.RoundChange
 import io.github.gusandrianos.diloti.core.game.api.model.ACES_IN_DECK
 import io.github.gusandrianos.diloti.core.game.api.model.Match
 import io.github.gusandrianos.diloti.core.game.api.model.MostCards
-import io.github.gusandrianos.diloti.core.game.api.model.Player
 import io.github.gusandrianos.diloti.core.game.api.model.Round
 import io.github.gusandrianos.diloti.core.game.api.model.Side
+import io.github.gusandrianos.diloti.core.game.api.model.Team
 import io.github.gusandrianos.diloti.core.ui.BarButton
 import io.github.gusandrianos.diloti.core.ui.Choice
 import io.github.gusandrianos.diloti.core.ui.ChoiceGroup
@@ -111,7 +111,7 @@ private fun RoundEntryScreen(
             ) {
                 Scoreboard(
                     title = stringResource(R.string.entry_this_round),
-                    players = state.match.players,
+                    teams = state.match.teams,
                     score = state.draft.score,
                     details = stringResource(R.string.entry_total, state.total.first, state.total.second)
                 )
@@ -131,8 +131,8 @@ private fun RoundEntryScreen(
 
 @Composable
 private fun RoundForm(match: Match, draft: RoundDraft, onDraftChanged: (RoundDraft) -> Unit) {
-    val (first, second) = match.players
-    val sides = Side.entries.map { Choice(it, match.player(it).name) }
+    val (first, second) = match.teams
+    val sides = Side.entries.map { Choice(it, match.team(it).name) }
 
     SectionTitle(stringResource(R.string.entry_cards))
     ChoiceGroup(
@@ -172,15 +172,15 @@ private fun RoundForm(match: Match, draft: RoundDraft, onDraftChanged: (RoundDra
 }
 
 @Composable
-private fun XeriStepper(player: Player, count: Int, canAdd: Boolean, onChanged: (Int) -> Unit) {
+private fun XeriStepper(team: Team, count: Int, canAdd: Boolean, onChanged: (Int) -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.padding(start = 4.dp, top = 2.dp, bottom = 2.dp)
     ) {
         Text(
-            text = player.name,
+            text = team.name,
             style = MaterialTheme.typography.bodyLarge,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)
         )
@@ -189,7 +189,7 @@ private fun XeriStepper(player: Player, count: Int, canAdd: Boolean, onChanged: 
             enabled = count > 0,
             shapes = IconButtonDefaults.shapes()
         ) {
-            Icon(painterResource(R.drawable.ic_remove), stringResource(R.string.entry_xeri_remove, player.name))
+            Icon(painterResource(R.drawable.ic_remove), stringResource(R.string.entry_xeri_remove, team.name))
         }
         Text(
             text = count.toString(),
@@ -204,7 +204,7 @@ private fun XeriStepper(player: Player, count: Int, canAdd: Boolean, onChanged: 
             enabled = canAdd,
             shapes = IconButtonDefaults.shapes()
         ) {
-            Icon(painterResource(UiR.drawable.ic_add), stringResource(R.string.entry_xeri_add, player.name))
+            Icon(painterResource(UiR.drawable.ic_add), stringResource(R.string.entry_xeri_add, team.name))
         }
     }
 }

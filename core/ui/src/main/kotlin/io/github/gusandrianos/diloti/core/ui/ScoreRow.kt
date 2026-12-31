@@ -15,16 +15,16 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import io.github.gusandrianos.diloti.core.game.api.model.Player
 import io.github.gusandrianos.diloti.core.game.api.model.Score
 import io.github.gusandrianos.diloti.core.game.api.model.Side
+import io.github.gusandrianos.diloti.core.game.api.model.Team
 import io.github.gusandrianos.diloti.core.ui.theme.tabularNumbers
 
 /** One entry in a grouped list: a caption, then a line with the score of each side. */
 @Composable
 fun ScoreRow(
     title: String,
-    players: Pair<Player, Player>,
+    teams: Pair<Team, Team>,
     score: Score,
     shape: Shape,
     modifier: Modifier = Modifier,
@@ -40,8 +40,8 @@ fun ScoreRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = 4.dp)
             )
-            PlayerRow(players.first, score.first, highlighted == Side.FIRST)
-            PlayerRow(players.second, score.second, highlighted == Side.SECOND)
+            TeamRow(teams.first, score.first, highlighted == Side.FIRST)
+            TeamRow(teams.second, score.second, highlighted == Side.SECOND)
             if (details != null) {
                 Text(
                     text = details,
@@ -68,14 +68,14 @@ fun ScoreRow(
 }
 
 @Composable
-private fun PlayerRow(player: Player, score: Int, highlighted: Boolean) {
+private fun TeamRow(team: Team, score: Int, highlighted: Boolean) {
     val weight = if (highlighted) FontWeight.Bold else FontWeight.Normal
     Row {
         Text(
-            text = player.name,
+            text = team.name,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = weight,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)
         )
