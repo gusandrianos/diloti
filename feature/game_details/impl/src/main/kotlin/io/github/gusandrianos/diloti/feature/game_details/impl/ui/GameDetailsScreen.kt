@@ -85,7 +85,8 @@ private fun GameContent(
                     ?: stringResource(UiR.string.playing),
                 teams = match.teams,
                 score = game.score,
-                details = game.playedOn.dateText()
+                details = game.playedOn.dateText(),
+                isWon = game.winner != null
             )
         }
         item { SectionTitle(stringResource(R.string.game_rounds)) }

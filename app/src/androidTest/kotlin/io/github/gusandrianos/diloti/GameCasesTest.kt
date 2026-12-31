@@ -75,6 +75,8 @@ class GameCasesTest {
     fun aSeriesLocksEarlierGamesAndEndsWithEnoughWins() = with(app) {
         startMatch(bestOf = 3)
         addRound(Side.FIRST, xeris = 5 to 0)
+        waitFor(text(MatchR.string.match_game_won, "Kostas", 1))
+        waitForScore(61, 0)
         addRound(Side.SECOND, button = text(MatchR.string.match_start_game, 2))
         waitForScore(0, 11)
         openGame(1)

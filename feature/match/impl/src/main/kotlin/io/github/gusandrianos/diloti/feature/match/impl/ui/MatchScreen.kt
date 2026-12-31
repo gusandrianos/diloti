@@ -1,5 +1,6 @@
 package io.github.gusandrianos.diloti.feature.match.impl.ui
 
+import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,16 +13,20 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.gusandrianos.diloti.core.game.api.model.Match
+import io.github.gusandrianos.diloti.core.game.api.model.Score
 import io.github.gusandrianos.diloti.core.ui.AddButton
 import io.github.gusandrianos.diloti.core.ui.BarButton
 import io.github.gusandrianos.diloti.core.ui.DeleteDialog
@@ -37,6 +42,7 @@ import io.github.gusandrianos.diloti.core.ui.previewMatch
 import io.github.gusandrianos.diloti.core.ui.seriesText
 import io.github.gusandrianos.diloti.core.ui.theme.DilotiTheme
 import io.github.gusandrianos.diloti.feature.match.impl.R
+import kotlinx.coroutines.delay
 
 @Composable
 internal fun MatchScreenRoute(
@@ -115,6 +121,7 @@ private fun AddRoundButton(match: Match, onAddRound: () -> Unit) {
 
 @Composable
 private fun MatchContent(match: Match, onGamePressed: (Long) -> Unit, modifier: Modifier = Modifier) {
+    val result = if (isNewWin(match)) null else match.latestWinner
     LazyColumn(
         verticalArrangement = Arrangement.spacedBy(2.dp),
         contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 96.dp),
@@ -122,15 +129,20 @@ private fun MatchContent(match: Match, onGamePressed: (Long) -> Unit, modifier: 
     ) {
         item {
             Scoreboard(
-                title = match.winner?.let { stringResource(UiR.string.side_won, match.team(it).name) }
-                    ?: stringResource(UiR.string.game_title, match.gameNumber),
+                title = when (result) {
+                    null -> stringResource(UiR.string.game_title, match.games.size.coerceAtLeast(1))
+                    match.winner -> stringResource(UiR.string.side_won, match.team(result).name)
+                    else -> stringResource(R.string.match_game_won, match.team(result).name, match.games.size)
+                },
                 teams = match.teams,
-                score = match.headlineScore,
-                details = match.seriesText()
+                // A series that is over shows the games won. Until then, the points of the latest game matter.
+                score = if (result != null && result == match.winner) match.headlineScore else match.latestScore,
+                details = match.seriesText(),
+                isWon = result != null
             )
         }
         if (match.games.isNotEmpty()) {
-            item { SectionTitle(stringResource(R.string.match_games)) }
+            item { SectionTitle(stringResource(R.string.match_games), Modifier.animateItem()) }
         }
         itemsIndexed(match.games, key = { _, game -> game.id }) { index, game ->
             ScoreRow(
@@ -148,8 +160,34 @@ private fun MatchContent(match: Match, onGamePressed: (Long) -> Unit, modifier: 
     }
 }
 
-/** The number of the game being played, or of the next one between games. */
-private val Match.gameNumber get() = if (currentGame != null) games.size else games.size + 1
+/** Null while a game is being played. */
+private val Match.latestWinner get() = games.lastOrNull()?.winner
+
+private val Match.latestScore get() = games.lastOrNull()?.score ?: Score()
+
+/**
+ * True for a moment after a game is won. The screen first slides in with the final score, then the win appears with
+ * a vibration. Matches that were won earlier open without this.
+ */
+@Composable
+private fun isNewWin(match: Match): Boolean {
+    val wins = match.games.count { it.winner != null }
+    var seenWins by rememberSaveable { mutableIntStateOf(wins) }
+    val haptics = LocalHapticFeedback.current
+    LaunchedEffect(wins) {
+        if (wins > seenWins) {
+            delay(WIN_DELAY_MILLIS)
+            haptics.performHapticFeedback(winFeedback)
+        }
+        seenWins = wins
+    }
+    return wins > seenWins
+}
+
+private const val WIN_DELAY_MILLIS = 500L
+
+private val winFeedback =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) HapticFeedbackType.Confirm else HapticFeedbackType.LongPress
 
 @Preview
 @Composable

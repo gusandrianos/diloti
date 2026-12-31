@@ -2,6 +2,7 @@
     <string name="match_versus">%1$s vs %2$s</string>
     <string name="match_add_round">Νέος γύρος</string>
     <string name="match_start_game">Έναρξη παρτίδας %1$d</string>
+    <string name="match_game_won">Νίκη στην παρτίδα %2$d: %1$s</string>
     <string name="match_games">Παρτίδες</string>
     <string name="match_delete_title">Διαγραφή αγώνα;</string>
     <string name="match_delete_text">Θα διαγραφούν όλες οι παρτίδες και οι γύροι του.</string>
