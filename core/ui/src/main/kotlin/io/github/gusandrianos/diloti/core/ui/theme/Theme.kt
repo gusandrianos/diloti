@@ -2,6 +2,7 @@ package io.github.gusandrianos.diloti.core.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -27,8 +28,18 @@ fun DilotiTheme(
     }
 
     MaterialExpressiveTheme(
-        colorScheme = colorScheme,
+        colorScheme = if (darkTheme) colorScheme.withRaisedSurfaces() else colorScheme,
         motionScheme = MotionScheme.expressive(),
         content = content
     )
 }
+
+/** The default dark background is almost black, and cards barely stand out from it. This makes both lighter. */
+private fun ColorScheme.withRaisedSurfaces() = copy(
+    background = surfaceContainer,
+    surface = surfaceContainer,
+    surfaceContainerLow = surfaceContainerHigh,
+    surfaceContainer = surfaceBright,
+    surfaceContainerHigh = surfaceBright,
+    surfaceContainerHighest = surfaceBright
+)
