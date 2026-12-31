@@ -1,0 +1,12 @@
+<resources>
+    <string name="transfer_menu">More options</string>
+    <string name="transfer_share">Share matches</string>
+    <string name="transfer_save">Save to a file</string>
+    <string name="transfer_import">Import from a file</string>
+    <string name="transfer_saved">Matches saved</string>
+    <string name="transfer_nothing_new">Nothing new in this file</string>
+    <string name="transfer_imported">Matches added: %1$d, updated: %2$d</string>
+    <string name="transfer_error_invalid">This file does not contain Diloti matches</string>
+    <string name="transfer_error_newer">Update Diloti to open this file</string>
+    <string name="transfer_error_file">The file could not be opened</string>
+</resources>

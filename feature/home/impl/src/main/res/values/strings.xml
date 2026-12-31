@@ -1,0 +1,6 @@
+<resources>
+    <string name="home_empty_title">No matches yet</string>
+    <string name="home_empty_text">Start one to keep score.</string>
+    <string name="home_finished">Finished</string>
+    <string name="home_new_match">New match</string>
+</resources>

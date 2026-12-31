@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Δηλωτή</string>
+    <string name="back">Πίσω</string>
+    <string name="close">Κλείσιμο</string>
+    <string name="cancel">Άκυρο</string>
+    <string name="delete">Διαγραφή</string>
+    <string name="score_pair">%1$d–%2$d</string>
+    <string name="score_description">%1$s %2$d, %3$s %4$d</string>
+    <string name="side_won">Νίκη: %1$s</string>
+    <string name="best_of">Στις %1$d παρτίδες</string>
+    <string name="single_game">Μία παρτίδα</string>
+    <string name="games_won">Νίκες %1$d–%2$d</string>
+    <string name="game_title">Παρτίδα %1$d</string>
+    <string name="round_title">Γύρος %1$d</string>
+    <string name="playing">Σε εξέλιξη</string>
+    <string name="split_cards">Ισόπαλα</string>
+</resources>

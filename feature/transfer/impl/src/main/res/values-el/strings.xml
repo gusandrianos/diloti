@@ -1,0 +1,12 @@
+<resources>
+    <string name="transfer_menu">Περισσότερες επιλογές</string>
+    <string name="transfer_share">Κοινοποίηση αγώνων</string>
+    <string name="transfer_save">Αποθήκευση σε αρχείο</string>
+    <string name="transfer_import">Εισαγωγή από αρχείο</string>
+    <string name="transfer_saved">Οι αγώνες αποθηκεύτηκαν</string>
+    <string name="transfer_nothing_new">Το αρχείο δεν έχει κάτι νέο</string>
+    <string name="transfer_imported">Νέοι αγώνες: %1$d, ενημερωμένοι: %2$d</string>
+    <string name="transfer_error_invalid">Το αρχείο δεν περιέχει αγώνες Δηλωτής</string>
+    <string name="transfer_error_newer">Ενημέρωσε τη Δηλωτή για να ανοίξεις αυτό το αρχείο</string>
+    <string name="transfer_error_file">Δεν ήταν δυνατό το άνοιγμα του αρχείου</string>
+</resources>

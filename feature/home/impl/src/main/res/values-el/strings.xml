@@ -1,0 +1,6 @@
+<resources>
+    <string name="home_empty_title">Κανένας αγώνας ακόμα</string>
+    <string name="home_empty_text">Ξεκίνα έναν για να κρατάς το σκορ.</string>
+    <string name="home_finished">Ολοκληρωμένοι</string>
+    <string name="home_new_match">Νέος αγώνας</string>
+</resources>

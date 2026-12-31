@@ -1,0 +1,8 @@
+<resources>
+    <string name="match_versus">%1$s and %2$s</string>
+    <string name="match_add_round">Add round</string>
+    <string name="match_start_game">Start game %1$d</string>
+    <string name="match_games">Games</string>
+    <string name="match_delete_title">Delete this match?</string>
+    <string name="match_delete_text">All of its games and rounds are removed.</string>
+</resources>

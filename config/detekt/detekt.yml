@@ -1,0 +1,24 @@
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+  PackageNaming:
+    # Feature packages such as game_details use underscores.
+    packagePattern: '[a-z]+(\.[a-z][a-z0-9_]*)*'
+
+complexity:
+  LongParameterList:
+    functionThreshold: 7
+    ignoreDefaultParameters: true
+    ignoreAnnotated: ['Composable']
+  LongMethod:
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    thresholdInInterfaces: 15
+    ignorePrivate: true
+
+style:
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreAnnotated: ['Preview']
+  UnusedPrivateMember:
+    ignoreAnnotated: ['Preview']

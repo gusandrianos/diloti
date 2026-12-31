@@ -1,0 +1,9 @@
+<resources>
+    <string name="new_match_title">New match</string>
+    <string name="new_match_first">First player or team</string>
+    <string name="new_match_second">Second player or team</string>
+    <string name="new_match_same_name">Use two different names</string>
+    <string name="new_match_length">Number of games</string>
+    <string name="new_match_length_text">Wins needed for the match: %1$d</string>
+    <string name="new_match_start">Start match</string>
+</resources>

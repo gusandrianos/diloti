@@ -1,0 +1,9 @@
+<resources>
+    <string name="new_match_title">Νέος αγώνας</string>
+    <string name="new_match_first">Πρώτος παίκτης ή ομάδα</string>
+    <string name="new_match_second">Δεύτερος παίκτης ή ομάδα</string>
+    <string name="new_match_same_name">Βάλε δύο διαφορετικά ονόματα</string>
+    <string name="new_match_length">Αριθμός παρτίδων</string>
+    <string name="new_match_length_text">Νίκες που χρειάζονται για τον αγώνα: %1$d</string>
+    <string name="new_match_start">Έναρξη αγώνα</string>
+</resources>

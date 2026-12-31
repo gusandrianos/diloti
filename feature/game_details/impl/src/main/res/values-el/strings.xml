@@ -1,0 +1,10 @@
+<resources>
+    <string name="game_rounds">Γύροι</string>
+    <string name="game_edit_hint">Πάτησε έναν γύρο για να τον αλλάξεις.</string>
+    <string name="game_locked_hint">Μόνο η τελευταία παρτίδα μπορεί να αλλάξει.</string>
+    <string name="round_cards">Χαρτιά %1$s</string>
+    <string name="round_good_ten">10♦&#xFE0E; %1$s</string>
+    <string name="round_good_two">2♣&#xFE0E; %1$s</string>
+    <string name="round_aces">Άσοι %1$d–%2$d</string>
+    <string name="round_xeris">Ξερές %1$d–%2$d</string>
+</resources>

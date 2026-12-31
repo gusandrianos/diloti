@@ -1,0 +1,16 @@
+<resources>
+    <string name="entry_save">Αποθήκευση</string>
+    <string name="entry_this_round">Αυτός ο γύρος</string>
+    <string name="entry_cards">Περισσότερα χαρτιά</string>
+    <string name="entry_good_ten">10♦&#xFE0E;</string>
+    <string name="entry_good_two">2♣&#xFE0E;</string>
+    <string name="entry_aces">Άσοι</string>
+    <string name="entry_xeris">Ξερές</string>
+    <string name="entry_total">Σύνολο παρτίδας %1$d–%2$d</string>
+    <string name="entry_xeri_add">Προσθήκη ξερής: %1$s</string>
+    <string name="entry_xeri_remove">Αφαίρεση ξερής: %1$s</string>
+    <string name="entry_delete_title">Διαγραφή γύρου;</string>
+    <string name="entry_delete_text">Το σκορ της παρτίδας θα υπολογιστεί ξανά χωρίς αυτόν.</string>
+    <string name="entry_error_ends_early">Έτσι η παρτίδα θα τελείωνε πριν από τον τελευταίο γύρο. Διάγραψε πρώτα τους επόμενους γύρους.</string>
+    <string name="entry_error_locked">Αυτός ο γύρος δεν μπορεί πια να αλλάξει.</string>
+</resources>
