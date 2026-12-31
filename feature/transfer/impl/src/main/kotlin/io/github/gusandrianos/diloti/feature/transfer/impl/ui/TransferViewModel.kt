@@ -4,7 +4,7 @@ import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import io.github.gusandrianos.diloti.feature.transfer.impl.data.MatchTransfer
+import io.github.gusandrianos.diloti.core.game.api.MatchArchive
 import io.github.gusandrianos.diloti.feature.transfer.impl.data.TransferFiles
 import io.github.gusandrianos.diloti.feature.transfer.impl.ui.TransferView.Message
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,7 +14,7 @@ import kotlinx.coroutines.launch
 import java.io.IOException
 
 internal class TransferViewModel(
-    private val transfer: MatchTransfer,
+    private val archive: MatchArchive,
     private val files: TransferFiles
 ) : ViewModel() {
     private val _state = MutableStateFlow(TransferView.State())
@@ -23,17 +23,20 @@ internal class TransferViewModel(
     val fileName: String get() = files.fileName()
 
     fun onShare() = launchFileWork {
-        val uri = files.writeShared(transfer.export())
-        _state.update { it.copy(shareUri = uri) }
+        val file = files.newSharedFile()
+        archive.exportTo(file)
+        _state.update { it.copy(shareUri = files.uriOf(file)) }
     }
 
     fun onSave(uri: Uri) = launchFileWork {
-        files.write(uri, transfer.export())
+        val file = files.newSharedFile()
+        archive.exportTo(file)
+        files.copyOut(file, uri)
         show(Message.Saved)
     }
 
     fun onImport(uri: Uri) = launchFileWork {
-        show(Message.Import(transfer.import(files.read(uri))))
+        show(Message.Import(archive.importFrom(files.copyIn(uri))))
     }
 
     fun onMessageShown() = _state.update { it.copy(message = null) }

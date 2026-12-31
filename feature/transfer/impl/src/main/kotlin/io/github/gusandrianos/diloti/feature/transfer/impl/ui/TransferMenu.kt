@@ -23,13 +23,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.gusandrianos.diloti.core.ui.BarButton
 import io.github.gusandrianos.diloti.feature.transfer.impl.R
-import io.github.gusandrianos.diloti.feature.transfer.impl.data.ImportResult
+import io.github.gusandrianos.diloti.core.game.api.ImportResult
 import io.github.gusandrianos.diloti.feature.transfer.impl.ui.TransferView.Message
 import org.koin.androidx.compose.koinViewModel
 
-private const val JSON_TYPE = "application/json"
+/** Android has no type for database files. This one keeps the file name as it is. */
+private const val FILE_TYPE = "application/octet-stream"
 
-/** Chat apps often lose the type of a JSON file, so the picker offers every file. */
+/** Other apps give database files different types, so the picker offers every file. */
 private val importTypes = arrayOf("*/*")
 
 @Composable
@@ -40,7 +41,7 @@ internal fun TransferMenu(
 ) {
     val state by transferViewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val save = rememberLauncherForActivityResult(CreateDocument(JSON_TYPE)) { it?.let(transferViewModel::onSave) }
+    val save = rememberLauncherForActivityResult(CreateDocument(FILE_TYPE)) { it?.let(transferViewModel::onSave) }
     val open = rememberLauncherForActivityResult(OpenDocument()) { it?.let(transferViewModel::onImport) }
 
     val message = state.message?.text()
@@ -105,7 +106,7 @@ private fun Message.text(): String = when (this) {
 
 private fun Context.share(uri: Uri) {
     val send = Intent(Intent.ACTION_SEND)
-        .setType(JSON_TYPE)
+        .setType(FILE_TYPE)
         .putExtra(Intent.EXTRA_STREAM, uri)
         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     // The share sheet needs the clip data to show the file name.

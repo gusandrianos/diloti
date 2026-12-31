@@ -1,7 +1,7 @@
 package io.github.gusandrianos.diloti.feature.transfer.impl.ui
 
 import android.net.Uri
-import io.github.gusandrianos.diloti.feature.transfer.impl.data.ImportResult
+import io.github.gusandrianos.diloti.core.game.api.ImportResult
 
 internal class TransferView {
     /** [message] and [shareUri] are shown once and then cleared. */

@@ -1,6 +1,5 @@
 plugins {
     id("diloti.feature.impl")
-    id("org.jetbrains.kotlin.plugin.serialization")
 }
 
 android {
@@ -10,6 +9,4 @@ android {
 dependencies {
     implementation(project(":feature:transfer:api"))
     implementation(libs.androidx.core.ktx)
-    implementation(libs.kotlin.serialization)
-    testImplementation(project(":core:game:testing"))
 }

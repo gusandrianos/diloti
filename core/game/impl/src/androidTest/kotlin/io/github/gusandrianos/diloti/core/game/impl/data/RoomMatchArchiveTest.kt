@@ -1,11 +1,13 @@
 package io.github.gusandrianos.diloti.core.game.impl.data
 
 import android.content.Context
+import android.database.sqlite.SQLiteDatabase
 import androidx.room3.Room
 import androidx.sqlite.driver.AndroidSQLiteDriver
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import io.github.gusandrianos.diloti.core.game.api.MergeResult
+import io.github.gusandrianos.diloti.core.game.api.ImportResult
+import io.github.gusandrianos.diloti.core.game.api.ImportResult.Imported
 import io.github.gusandrianos.diloti.core.game.api.model.Match
 import io.github.gusandrianos.diloti.core.game.api.model.Player
 import io.github.gusandrianos.diloti.core.game.testing.firstSweeps
@@ -16,6 +18,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.File
 import java.time.Clock
 import java.time.Instant
 import java.time.ZoneId
@@ -31,15 +34,19 @@ class RoomMatchArchiveTest {
         override fun withZone(zone: ZoneId) = this
     }
 
+    private val context = ApplicationProvider.getApplicationContext<Context>()
+    private val folder = File(context.cacheDir, "archive-test").apply { mkdirs() }
+
     private inner class Phone {
-        private val context = ApplicationProvider.getApplicationContext<Context>()
         val database = Room.inMemoryDatabaseBuilder<DilotiDatabase>(context)
             .setDriver(AndroidSQLiteDriver())
             .build()
         val repository = RoomMatchRepository(database, clock)
-        val archive = RoomMatchArchive(database)
+        val archive = RoomMatchArchive(context, database)
 
         suspend fun matches() = repository.observeMatches().first()
+
+        suspend fun export(name: String = "export.db") = File(folder, name).also { archive.exportTo(it) }
 
         suspend fun play(first: String, second: String): Long {
             val id = repository.createMatch(Player(first) to Player(second), bestOf = 3)
@@ -56,37 +63,100 @@ class RoomMatchArchiveTest {
     fun tearDown() {
         mine.database.close()
         friends.database.close()
+        folder.deleteRecursively()
     }
 
     @Test
-    fun mergeKeepsOwnMatchesAndCopiesEverything() = runBlocking {
+    fun importKeepsOwnMatchesAndCopiesEverything() = runBlocking {
         friends.play("Nikos", "Eleni")
         mine.play("Kostas", "Maria")
-        assertEquals(MergeResult(added = 1, updated = 0), friends.archive.merge(mine.archive.records()))
+        assertEquals(Imported(added = 1, updated = 0), friends.archive.importFrom(mine.export()))
         assertEquals(2, friends.matches().size)
         assertEquals(mine.matches().single().withoutIds(), friends.matches().first().withoutIds())
     }
 
     @Test
-    fun mergingTwiceAddsNothing() = runBlocking {
+    fun exportIsOneCompleteFileAndReplacesAnOlderOne() = runBlocking {
         mine.play("A", "B")
-        friends.archive.merge(mine.archive.records())
-        assertEquals(MergeResult(added = 0, updated = 0), friends.archive.merge(mine.archive.records()))
+        mine.export()
+        mine.play("C", "D")
+        val moved = File(folder, "moved.db").also { mine.export().renameTo(it) }
+        assertEquals(Imported(added = 2, updated = 0), friends.archive.importFrom(moved))
+    }
+
+    @Test
+    fun importingTwiceAddsNothing() = runBlocking {
+        mine.play("A", "B")
+        friends.archive.importFrom(mine.export())
+        assertEquals(Imported(added = 0, updated = 0), friends.archive.importFrom(mine.export()))
         assertEquals(1, friends.matches().size)
     }
 
     @Test
     fun newerCopyUpdatesAndOlderCopyIsIgnored() = runBlocking {
         val id = mine.play("A", "B")
-        val old = mine.archive.records()
-        friends.archive.merge(old)
+        val old = mine.export("old.db")
+        friends.archive.importFrom(old)
         mine.repository.saveRound(id, firstSweeps())
         val storedId = friends.matches().single().id
-        assertEquals(MergeResult(added = 0, updated = 1), friends.archive.merge(mine.archive.records()))
+        assertEquals(Imported(added = 0, updated = 1), friends.archive.importFrom(mine.export()))
         assertEquals(mine.matches().single().withoutIds(), friends.matches().single().withoutIds())
         assertEquals(storedId, friends.matches().single().id)
-        assertEquals(MergeResult(added = 0, updated = 0), friends.archive.merge(old))
+        assertEquals(Imported(added = 0, updated = 0), friends.archive.importFrom(old))
         assertEquals(2, friends.matches().single().games.last().rounds.size)
+    }
+
+    @Test
+    fun editedFilesAreRejected() = runBlocking {
+        mine.play("A", "B")
+        mine.play("C", "D")
+        val edits = listOf(
+            "UPDATE matches SET uid = '' WHERE id = 2",
+            "UPDATE matches SET secondPlayer = 'c' WHERE id = 2",
+            "UPDATE matches SET secondPlayer = ' ' WHERE id = 2",
+            "UPDATE matches SET bestOf = 2 WHERE id = 2",
+            "UPDATE matches SET bestOf = 1 WHERE id = 2",
+            "UPDATE rounds SET firstAces = 9 WHERE id = 4",
+            "UPDATE rounds SET secondXeris = -1 WHERE id = 4",
+            "UPDATE rounds SET goodTen = 'NOBODY' WHERE id = 4",
+            "UPDATE rounds SET firstXeris = 0 WHERE id = 3",
+            "DELETE FROM rounds WHERE id = 4",
+            "DROP TABLE rounds",
+            "UPDATE room_master_table SET identity_hash = 'other'"
+        )
+        for (edit in edits) {
+            val file = mine.export()
+            SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE).use { it.execSQL(edit) }
+            assertEquals(edit, ImportResult.Invalid, friends.archive.importFrom(file))
+        }
+        assertEquals(emptyList<Match>(), friends.matches())
+    }
+
+    @Test
+    fun otherFilesAreRejected() = runBlocking {
+        mine.play("A", "B")
+        val bytes = mine.export().readBytes()
+        val files = mapOf(
+            "empty" to ByteArray(0),
+            "text" to "hello ".repeat(100).toByteArray(),
+            "header only" to bytes.copyOf(100),
+            "cut in half" to bytes.copyOf(bytes.size / 2),
+            "damaged" to bytes.copyOf().also { it.fill(7, fromIndex = 200) }
+        )
+        for ((name, content) in files) {
+            val file = File(folder, "bad.db").apply { writeBytes(content) }
+            assertEquals(name, ImportResult.Invalid, friends.archive.importFrom(file))
+        }
+        val otherApp = File(folder, "other.db")
+        SQLiteDatabase.openOrCreateDatabase(otherApp, null).use {
+            it.execSQL("CREATE TABLE notes (id INTEGER)")
+            it.version = 1
+        }
+        assertEquals(ImportResult.Invalid, friends.archive.importFrom(otherApp))
+        val newer = mine.export()
+        SQLiteDatabase.openDatabase(newer.path, null, SQLiteDatabase.OPEN_READWRITE).use { it.version = 99 }
+        assertEquals(ImportResult.FromNewerApp, friends.archive.importFrom(newer))
+        assertEquals(emptyList<Match>(), friends.matches())
     }
 
     private fun Match.withoutIds() =

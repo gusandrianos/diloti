@@ -1,21 +1,22 @@
 package io.github.gusandrianos.diloti.core.game.api
 
-import io.github.gusandrianos.diloti.core.game.api.model.Match
-import java.time.Instant
+import java.io.File
+import java.io.IOException
 
-/** Whole matches, for copying them between phones. */
+/** Copies of the whole database, for passing matches between phones. */
 interface MatchArchive {
-    /** Every stored match, oldest first. */
-    suspend fun records(): List<MatchRecord>
+    /** Writes every stored match to [file], as a database of its own. Throws [IOException] on failure. */
+    suspend fun exportTo(file: File)
 
     /**
-     * Adds the matches that are missing here and replaces those that have a later [MatchRecord.updatedOn].
-     * All other matches stay as they are.
+     * Adds the matches in [file] that are missing here and replaces those that were changed later there.
+     * All other matches stay as they are. One bad match rejects the whole file. The file may be modified.
      */
-    suspend fun merge(records: List<MatchRecord>): MergeResult
+    suspend fun importFrom(file: File): ImportResult
 }
 
-/** [uid] identifies the match on every phone it is copied to. The ids inside [match] are local. */
-data class MatchRecord(val uid: String, val updatedOn: Instant, val match: Match)
-
-data class MergeResult(val added: Int, val updated: Int)
+sealed interface ImportResult {
+    data class Imported(val added: Int, val updated: Int) : ImportResult
+    data object Invalid : ImportResult
+    data object FromNewerApp : ImportResult
+}

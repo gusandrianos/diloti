@@ -22,5 +22,5 @@ fun gameModule(inMemory: Boolean = false) = module {
         builder.setDriver(AndroidSQLiteDriver()).build()
     }
     single<MatchRepository> { RoomMatchRepository(get(), Clock.systemUTC()) }
-    single<MatchArchive> { RoomMatchArchive(get()) }
+    single<MatchArchive> { RoomMatchArchive(androidContext(), get()) }
 }
