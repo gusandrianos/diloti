@@ -46,6 +46,19 @@ same round, and a tie is settled with another round. House rules are not support
 
 The app runs on Android 8.1 (API 27) and later.
 
+# Build
+
+The app contains the usual `debug` and `release` build variants. The `release` variant is optimized with R8 and is the
+one to install on a phone:
+
+```bash
+./gradlew :app:assembleRelease
+```
+
+The APK is written to `app/build/outputs/apk/release`. It is signed when `keystore.properties` exists in the root of
+the project, with the values `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. Android installs an update
+only when it is signed with the same key and has a `versionCode` that is at least as high.
+
 # Architecture
 
 The app follows the [official architecture guidance](https://developer.android.com/topic/architecture), with a UI
