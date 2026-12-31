@@ -1,20 +1,20 @@
 package io.github.gusandrianos.diloti.feature.home.impl
 
-import androidx.navigation.NavController
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.compose.composable
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavKey
 import io.github.gusandrianos.diloti.core.navigation.FeatureEntry
+import io.github.gusandrianos.diloti.core.navigation.Navigator
 import io.github.gusandrianos.diloti.feature.home.api.HomeRoute
 import io.github.gusandrianos.diloti.feature.home.impl.ui.HomeScreenRoute
 import io.github.gusandrianos.diloti.feature.match.api.MatchRoute
 import io.github.gusandrianos.diloti.feature.new_match.api.NewMatchRoute
 
 internal class HomeEntry : FeatureEntry {
-    override fun NavGraphBuilder.register(navController: NavController) {
-        composable<HomeRoute> {
+    override fun EntryProviderScope<NavKey>.register(navigator: Navigator) {
+        entry<HomeRoute> {
             HomeScreenRoute(
-                onNewMatch = { navController.navigate(NewMatchRoute) { launchSingleTop = true } },
-                onMatchPressed = { navController.navigate(MatchRoute(it)) { launchSingleTop = true } }
+                onNewMatch = { navigator.open(NewMatchRoute) },
+                onMatchPressed = { navigator.open(MatchRoute(it)) }
             )
         }
     }

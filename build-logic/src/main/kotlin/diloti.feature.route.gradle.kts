@@ -5,5 +5,6 @@ plugins {
 }
 
 dependencies {
+    api(lib("navigation3-runtime"))
     implementation(lib("kotlin-serialization"))
 }

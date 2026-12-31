@@ -37,11 +37,10 @@ import io.github.gusandrianos.diloti.core.ui.previewMatch
 import io.github.gusandrianos.diloti.core.ui.seriesText
 import io.github.gusandrianos.diloti.core.ui.theme.DilotiTheme
 import io.github.gusandrianos.diloti.feature.match.impl.R
-import org.koin.androidx.compose.koinViewModel
 
 @Composable
 internal fun MatchScreenRoute(
-    matchViewModel: MatchViewModel = koinViewModel(),
+    matchViewModel: MatchViewModel,
     onAddRound: () -> Unit,
     onGamePressed: (Long) -> Unit,
     onBackPressed: () -> Unit

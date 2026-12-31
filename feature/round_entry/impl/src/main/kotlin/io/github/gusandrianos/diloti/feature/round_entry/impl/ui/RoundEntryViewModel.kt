@@ -3,7 +3,6 @@ package io.github.gusandrianos.diloti.feature.round_entry.impl.ui
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.toRoute
 import io.github.gusandrianos.diloti.core.game.api.MatchRepository
 import io.github.gusandrianos.diloti.core.game.api.RoundChange
 import io.github.gusandrianos.diloti.core.game.api.model.Round
@@ -16,10 +15,10 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 internal class RoundEntryViewModel(
+    private val route: RoundEntryRoute,
     private val savedStateHandle: SavedStateHandle,
     private val repository: MatchRepository
 ) : ViewModel() {
-    private val route = savedStateHandle.toRoute<RoundEntryRoute>()
     private val isEditing = route.roundId != Round.NEW_ID
     private var isWriting = false
 

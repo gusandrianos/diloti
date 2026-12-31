@@ -1,21 +1,22 @@
 package io.github.gusandrianos.diloti.feature.game_details.impl
 
-import androidx.navigation.NavController
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.compose.composable
-import androidx.navigation.toRoute
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavKey
 import io.github.gusandrianos.diloti.core.navigation.FeatureEntry
+import io.github.gusandrianos.diloti.core.navigation.Navigator
 import io.github.gusandrianos.diloti.feature.game_details.api.GameDetailsRoute
 import io.github.gusandrianos.diloti.feature.game_details.impl.ui.GameDetailsScreenRoute
 import io.github.gusandrianos.diloti.feature.round_entry.api.RoundEntryRoute
+import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 internal class GameDetailsEntry : FeatureEntry {
-    override fun NavGraphBuilder.register(navController: NavController) {
-        composable<GameDetailsRoute> { entry ->
-            val matchId = entry.toRoute<GameDetailsRoute>().matchId
+    override fun EntryProviderScope<NavKey>.register(navigator: Navigator) {
+        entry<GameDetailsRoute> { route ->
             GameDetailsScreenRoute(
-                onRoundPressed = { navController.navigate(RoundEntryRoute(matchId, it)) { launchSingleTop = true } },
-                onBackPressed = { navController.popBackStack<GameDetailsRoute>(inclusive = true) }
+                gameDetailsViewModel = koinViewModel { parametersOf(route) },
+                onRoundPressed = { navigator.open(RoundEntryRoute(route.matchId, it)) },
+                onBackPressed = { navigator.close(route) }
             )
         }
     }

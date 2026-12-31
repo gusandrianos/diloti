@@ -1,7 +1,6 @@
 package io.github.gusandrianos.diloti.feature.round_entry.impl
 
 import androidx.lifecycle.SavedStateHandle
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.gusandrianos.diloti.core.game.api.RoundChange
 import io.github.gusandrianos.diloti.core.game.api.model.MostCards
 import io.github.gusandrianos.diloti.core.game.api.model.Player
@@ -10,6 +9,7 @@ import io.github.gusandrianos.diloti.core.game.api.model.Side
 import io.github.gusandrianos.diloti.core.game.testing.FakeMatchRepository
 import io.github.gusandrianos.diloti.core.game.testing.firstSweeps
 import io.github.gusandrianos.diloti.core.game.testing.secondSweeps
+import io.github.gusandrianos.diloti.feature.round_entry.api.RoundEntryRoute
 import io.github.gusandrianos.diloti.feature.round_entry.impl.ui.RoundDraft
 import io.github.gusandrianos.diloti.feature.round_entry.impl.ui.RoundEntryView
 import io.github.gusandrianos.diloti.feature.round_entry.impl.ui.RoundEntryViewModel
@@ -27,10 +27,8 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
 
 @OptIn(ExperimentalCoroutinesApi::class)
-@RunWith(AndroidJUnit4::class)
 class RoundEntryViewModelTest {
     private val repository = FakeMatchRepository()
     private val complete = RoundDraft(MostCards.FIRST, Side.FIRST, Side.SECOND, firstAces = 2)
@@ -42,7 +40,7 @@ class RoundEntryViewModelTest {
     fun tearDown() = Dispatchers.resetMain()
 
     @Test
-    fun totalAddsTheDraftToTheCurrentGame() = runBlocking {
+    fun `total adds the draft to the current game`() = runBlocking {
         val id = newMatch()
         repository.saveRound(id, firstSweeps())
         val viewModel = viewModel(id)
@@ -53,7 +51,7 @@ class RoundEntryViewModelTest {
     }
 
     @Test
-    fun anIncompleteRoundIsNotSaved() = runBlocking {
+    fun `an incomplete round is not saved`() = runBlocking {
         val id = newMatch()
         val viewModel = viewModel(id)
         viewModel.await { it.match != null }
@@ -71,7 +69,7 @@ class RoundEntryViewModelTest {
     }
 
     @Test
-    fun aDoubleTapOnSaveAddsOneRound() = runBlocking {
+    fun `a double tap on save adds one round`() = runBlocking {
         val id = newMatch()
         val viewModel = viewModel(id)
         viewModel.await { it.match != null }
@@ -83,15 +81,16 @@ class RoundEntryViewModelTest {
     }
 
     @Test
-    fun anUnfinishedRoundIsRestoredAfterTheAppIsStopped() = runBlocking {
+    fun `an unfinished round is restored after the app is stopped`() = runBlocking {
         val id = newMatch()
-        val handle = SavedStateHandle(mapOf("matchId" to id, "roundId" to 0L))
-        RoundEntryViewModel(handle, repository).onDraftChanged(complete)
-        assertEquals(complete, RoundEntryViewModel(handle, repository).await { it.match != null }.draft)
+        val handle = SavedStateHandle()
+        RoundEntryViewModel(RoundEntryRoute(id), handle, repository).onDraftChanged(complete)
+        val restored = RoundEntryViewModel(RoundEntryRoute(id), handle, repository)
+        assertEquals(complete, restored.await { it.match != null }.draft)
     }
 
     @Test
-    fun editingLoadsTheRoundAndCanBeSavedAfterAnError() = runBlocking {
+    fun `editing loads the round and can be saved after an error`() = runBlocking {
         val id = newMatch()
         repository.saveRound(id, firstSweeps())
         repository.saveRound(id, secondSweeps())
@@ -115,7 +114,7 @@ class RoundEntryViewModelTest {
     private suspend fun newMatch() = repository.createMatch(Player("Kostas") to Player("Maria"), bestOf = 1)
 
     private fun viewModel(matchId: Long, roundId: Long = 0) =
-        RoundEntryViewModel(SavedStateHandle(mapOf("matchId" to matchId, "roundId" to roundId)), repository)
+        RoundEntryViewModel(RoundEntryRoute(matchId, roundId), SavedStateHandle(), repository)
 
     private suspend fun RoundEntryViewModel.await(condition: (RoundEntryView.State) -> Boolean) =
         withTimeout(5_000) { state.first(condition) }

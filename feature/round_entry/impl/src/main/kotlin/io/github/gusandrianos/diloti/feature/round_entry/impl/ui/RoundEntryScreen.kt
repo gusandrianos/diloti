@@ -59,11 +59,10 @@ import io.github.gusandrianos.diloti.core.ui.previewMatch
 import io.github.gusandrianos.diloti.core.ui.theme.DilotiTheme
 import io.github.gusandrianos.diloti.core.ui.theme.tabularNumbers
 import io.github.gusandrianos.diloti.feature.round_entry.impl.R
-import org.koin.androidx.compose.koinViewModel
 
 @Composable
 internal fun RoundEntryScreenRoute(
-    roundEntryViewModel: RoundEntryViewModel = koinViewModel(),
+    roundEntryViewModel: RoundEntryViewModel,
     onClose: () -> Unit
 ) {
     val state by roundEntryViewModel.state.collectAsStateWithLifecycle()

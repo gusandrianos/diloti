@@ -45,6 +45,8 @@ dependencies {
     implementation(project(":feature:round_entry:impl"))
     implementation(project(":feature:transfer:impl"))
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.navigation3)
+    implementation(libs.navigation3.ui)
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.android)
     implementation(libs.koin.compose)

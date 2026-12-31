@@ -7,5 +7,5 @@ android {
 }
 
 dependencies {
-    api(libs.compose.navigation)
+    api(libs.navigation3.runtime)
 }

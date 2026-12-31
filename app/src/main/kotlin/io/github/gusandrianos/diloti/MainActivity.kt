@@ -5,9 +5,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.rememberNavController
+import androidx.compose.runtime.remember
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.ui.NavDisplay
 import io.github.gusandrianos.diloti.core.navigation.FeatureEntry
+import io.github.gusandrianos.diloti.core.navigation.Navigator
 import io.github.gusandrianos.diloti.core.ui.theme.DilotiTheme
 import io.github.gusandrianos.diloti.feature.home.api.HomeRoute
 import org.koin.android.ext.android.getKoin
@@ -27,8 +32,17 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun Screens(features: List<FeatureEntry>) {
-    val navController = rememberNavController()
-    NavHost(navController = navController, startDestination = HomeRoute) {
-        for (feature in features) with(feature) { register(navController) }
-    }
+    val backStack = rememberNavBackStack(HomeRoute)
+    val navigator = remember(backStack) { Navigator(backStack) }
+    NavDisplay(
+        backStack = backStack,
+        entryDecorators = listOf(
+            rememberSaveableStateHolderNavEntryDecorator(),
+            // Gives every screen its own view models and clears them when it closes.
+            rememberViewModelStoreNavEntryDecorator()
+        ),
+        entryProvider = entryProvider {
+            for (feature in features) with(feature) { register(navigator) }
+        }
+    )
 }

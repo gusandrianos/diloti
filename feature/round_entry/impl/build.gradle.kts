@@ -8,6 +8,6 @@ android {
 
 dependencies {
     implementation(project(":feature:round_entry:api"))
-    androidTestImplementation(libs.coroutines.test)
-    androidTestImplementation(project(":core:game:testing"))
+    testImplementation(libs.coroutines.test)
+    testImplementation(project(":core:game:testing"))
 }
