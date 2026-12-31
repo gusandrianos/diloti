@@ -17,8 +17,8 @@ android {
     defaultConfig {
         applicationId = "io.github.gusandrianos.diloti"
         targetSdk = TARGET_SDK
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
     }
 
     signingConfigs {
